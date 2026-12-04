@@ -214,7 +214,7 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
             </head>
             <body>
                 <div class="header">
-                    <span class="remaining-highlight">Restante: ${remainingCredits} créditos</span>
+                    <span class="remaining-highlight">Saldo: ${remainingCredits} créditos</span>
                     <span class="plan-badge">${usage.plan_name}</span>
                 </div>
 
