@@ -3,6 +3,7 @@
   "displayName": "Legacy Doc",
   "description": "Documentação automática multi-linguagem com orquestração multi-agente.",
   "version": "0.0.1",
+  "publisher": "legacydoc",
   "icon": "media/logo.png",
   "engines": {
     "vscode": "^1.136.0"
@@ -16,7 +17,7 @@
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-{
+      {
         "command": "legacydoc.login",
         "title": "Legacy Doc: Entrar com E-mail e Senha",
         "icon": "$(sign-in)"
@@ -180,9 +181,9 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run package",
-    "compile": "npm run check-types && npm run lint && node esbuild.js",
-    "watch": "npm-run-all -p watch:*",
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
     "watch:esbuild": "node esbuild.js --watch",
     "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
     "package": "npm run check-types && npm run lint && node esbuild.js --production",
@@ -202,6 +203,7 @@
     "@typescript-eslint/parser": "^8.18.1",
     "@vscode/test-cli": "^0.0.10",
     "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.24.2",
     "eslint": "^9.17.0",
     "npm-run-all": "^4.1.5",
